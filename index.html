@@ -31,20 +31,20 @@ textarea{min-height:130px;resize:vertical}
 <body>
 <main>
   <section class="page active" id="home">
-    <div class="cat">🐱💕</div>
+    <div class="cat">💗💗</div>
     <div class="hearts">♡ ✧ ♡</div>
-    <h1>Coucou mon amour !</h1>
-    <p>J'ai préparé une petite surprise rien que pour toi...</p>
-    <p>Tu veux la découvrir ?</p>
+    <h1>COUCOUCOUU MON CHERI </h1>
+    <p>J'ai faisss sa rien que pour toi...</p>
+    <p>Tu veux voirr?</p>
     <button onclick="show('yes')">Ouiii ♡</button>
     <button class="secondary" id="noBtn" onclick="moveNo()">Non...</button>
     <p class="small" id="tease"></p>
   </section>
 
   <section class="page" id="yes">
-    <div class="cat">🥹💗</div>
-    <h1>Je savais que tu dirais oui !</h1>
-    <p>J'ai quelques petites choses à te montrer.</p>
+    <div class="cat">:p Bluuu</div>
+    <h1>hehee tas dis ouii</h1>
+    <p>J'ai quelques choses à te montrer.</p>
     <button onclick="show('letter')">Lire ma lettre 💌</button>
     <button class="secondary" onclick="show('surprise')">Une surprise ✨</button>
   </section>
@@ -54,23 +54,23 @@ textarea{min-height:130px;resize:vertical}
     <h1>Un petit mot pour toi</h1>
     <div class="note" id="letterText">Mon amour,
 
-Je voulais simplement te rappeler que tu comptes énormément pour moi. Merci pour tous les petits moments, les sourires et les souvenirs qu'on partage.
+Je voulais simplement te rappeler que tu comptes énormément pour moi. Merci pour tous les petits moments, les sourires et les souvenirs qu'on partage. Tous le bonheur que tu apportés à ma vie même si il y a des moments où on se comprend pas, des moments où tu ne te sens pas bien. Sache que je serais toujours là pour toi chaque moments ou lon sera ensemble.
 
-Je t'aime fort. ♡</div>
-    <button onclick="show('surprise')">Encore une surprise ♡</button>
+Je t'aime troppppp cheriii ♡</div>
+    <button onclick="show('surprise')">Encore une derniere surprise ♡</button>
     <button class="secondary" onclick="show('home')">Retour</button>
   </section>
 
   <section class="page" id="surprise">
-    <div class="cat">🐻💞</div>
+    <div class="cat">💞</div>
     <h1>Ma dernière surprise</h1>
-    <p>Peu importe les kilomètres ou les journées compliquées, je suis contente de t'avoir dans ma vie.</p>
+    <p>Peu importe les kilomètres(MEME SI ON VA BIENTÔT CE VOIR)ou les journées compliquées, je suis contente de t'avoir dans ma vie. </p>
     <div class="hearts">♡ ♡ ♡</div>
-    <h2>Je t'aime !</h2>
+    <h2>Je t'aime TELLEMENTTT !</h2>
     <button onclick="show('home')">Revoir le début</button>
   </section>
 
-  <footer class="small">Fait avec amour <span class="heart">♥</span></footer>
+  <footer class="small">Fait avec BEAUCOUP BEAUCOUP d amour(et beaucoup d'aide de chatgpt wlh) <span class="heart">♥</span></footer>
 </main>
 <script>
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
@@ -78,7 +78,7 @@ let noCount=0;
 function moveNo(){
  noCount++;
  const b=document.getElementById('noBtn');
- const messages=['Tu es sûr ? 🥺','Allez, dis oui !','Je retente ma chance 💗','Le bouton oui est juste là !'];
+ const messages=['T SURE LAAA BB WESHEU ? 🥺','dis oui...!','Je retente ma chance 💗','Le bouton oui est juste là mgo fais un effort'];
  document.getElementById('tease').textContent=messages[Math.min(noCount-1,messages.length-1)];
  b.style.transform=`translate(${Math.random()*34-17}px,${Math.random()*20-10}px)`;
 }
