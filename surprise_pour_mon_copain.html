@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd7e8">
+<title>Une petite surprise ♡</title>
+<style>
+:root{--pink:#ffd7e8;--deep:#b84f7c;--soft:#fff4f8;--ink:#713b55}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#ffe6f0,#fff7fb);overflow-x:hidden}
+main{width:min(92%,520px);margin:28px auto;padding:24px 18px 34px;text-align:center;background:#ffffffd9;border:2px solid #fff;border-radius:28px;box-shadow:0 12px 35px #bd6c8c20}
+h1{color:var(--deep);font-size:clamp(1.7rem,7vw,2.4rem);margin:8px 0}
+h2{color:var(--deep);font-size:1.35rem}
+p{line-height:1.6}
+.cat{font-size:76px;margin:6px}
+.heart{color:#e77da8}
+button{border:0;border-radius:999px;padding:13px 22px;margin:7px;font-size:1rem;font-weight:700;cursor:pointer;background:#f6a9c8;color:#632d49;box-shadow:0 4px 0 #d77fa4}
+button.secondary{background:#f2e3eb;box-shadow:0 4px 0 #d7c1cc}
+button:active{transform:translateY(3px);box-shadow:none}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+.note{background:var(--soft);border:1px dashed #e9a6c2;border-radius:18px;padding:18px;margin:16px 0;white-space:pre-wrap}
+.small{font-size:.9rem;opacity:.8}
+.hearts{font-size:24px;letter-spacing:7px;margin:12px}
+input,textarea{width:100%;border:1px solid #e8b3c9;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:white;margin:6px 0}
+textarea{min-height:130px;resize:vertical}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="page active" id="home">
+    <div class="cat">🐱💕</div>
+    <div class="hearts">♡ ✧ ♡</div>
+    <h1>Coucou mon amour !</h1>
+    <p>J'ai préparé une petite surprise rien que pour toi...</p>
+    <p>Tu veux la découvrir ?</p>
+    <button onclick="show('yes')">Ouiii ♡</button>
+    <button class="secondary" id="noBtn" onclick="moveNo()">Non...</button>
+    <p class="small" id="tease"></p>
+  </section>
+
+  <section class="page" id="yes">
+    <div class="cat">🥹💗</div>
+    <h1>Je savais que tu dirais oui !</h1>
+    <p>J'ai quelques petites choses à te montrer.</p>
+    <button onclick="show('letter')">Lire ma lettre 💌</button>
+    <button class="secondary" onclick="show('surprise')">Une surprise ✨</button>
+  </section>
+
+  <section class="page" id="letter">
+    <div class="cat">💌</div>
+    <h1>Un petit mot pour toi</h1>
+    <div class="note" id="letterText">Mon amour,
+
+Je voulais simplement te rappeler que tu comptes énormément pour moi. Merci pour tous les petits moments, les sourires et les souvenirs qu'on partage.
+
+Je t'aime fort. ♡</div>
+    <button onclick="show('surprise')">Encore une surprise ♡</button>
+    <button class="secondary" onclick="show('home')">Retour</button>
+  </section>
+
+  <section class="page" id="surprise">
+    <div class="cat">🐻💞</div>
+    <h1>Ma dernière surprise</h1>
+    <p>Peu importe les kilomètres ou les journées compliquées, je suis contente de t'avoir dans ma vie.</p>
+    <div class="hearts">♡ ♡ ♡</div>
+    <h2>Je t'aime !</h2>
+    <button onclick="show('home')">Revoir le début</button>
+  </section>
+
+  <footer class="small">Fait avec amour <span class="heart">♥</span></footer>
+</main>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+let noCount=0;
+function moveNo(){
+ noCount++;
+ const b=document.getElementById('noBtn');
+ const messages=['Tu es sûr ? 🥺','Allez, dis oui !','Je retente ma chance 💗','Le bouton oui est juste là !'];
+ document.getElementById('tease').textContent=messages[Math.min(noCount-1,messages.length-1)];
+ b.style.transform=`translate(${Math.random()*34-17}px,${Math.random()*20-10}px)`;
+}
+</script>
+</body>
+</html>
